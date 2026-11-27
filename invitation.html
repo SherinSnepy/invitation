@@ -148,6 +148,7 @@
       font-size: 0.88rem;
       font-weight: 600;
       text-decoration: none;
+      text-align: center;
       cursor: pointer;
       border: 1px solid transparent;
       transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
@@ -691,14 +692,7 @@
       color: var(--ink-muted);
     }
 
-    /* ==================== LOCATION SPLIT SECTION ==================== */
-    .location-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 36px;
-      align-items: stretch;
-    }
-
+    /* ==================== VENUES & DIRECTIONS SECTION ==================== */
     .venue-panel {
       background: var(--ivory);
       border: 1px solid var(--border);
@@ -706,34 +700,30 @@
       padding: 28px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
+      gap: 20px;
     }
 
     .venue-switcher {
       display: grid;
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
 
     .venue-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px 20px;
-      cursor: pointer;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
     }
 
     .venue-card:hover {
       transform: translateY(-2px);
       border-color: var(--gold);
-    }
-
-    .venue-card.active {
-      border-color: var(--gold-dark);
-      border-left: 4px solid var(--gold-dark);
-      box-shadow: 0 12px 28px rgba(140, 100, 29, 0.12);
-      background: #fffcf4;
+      box-shadow: 0 12px 28px rgba(140, 100, 29, 0.1);
     }
 
     .venue-card-head {
@@ -795,38 +785,6 @@
 
     .schedule-link:hover {
       text-decoration: underline;
-    }
-
-    .map-frame-box {
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      min-height: 400px;
-      background: var(--cream);
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .map-frame-box iframe {
-      width: 100%;
-      flex: 1;
-      min-height: 360px;
-      border: 0;
-      display: block;
-    }
-
-    .map-caption {
-      padding: 12px 18px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.82rem;
-      color: var(--ink-subtle);
     }
 
     /* ==================== WEBSITE FOOTER ==================== */
@@ -936,7 +894,7 @@
       .countdown-layout,
       .honoree-feature-grid,
       .schedule-grid,
-      .location-grid,
+      .venue-switcher,
       .footer-grid {
         grid-template-columns: 1fr;
       }
@@ -1279,22 +1237,22 @@
     </div>
   </section>
 
-  <!-- ==================== LOCATION & INTERACTIVE MAP ==================== -->
+  <!-- ==================== LOCATION & DIRECTIONS ==================== -->
   <section class="section section-surface" id="location">
     <div class="container">
       <div class="section-header reveal">
         <p class="kicker">Venues &amp; Directions</p>
         <h2 class="section-title">Two Venues, One Blessed Day</h2>
         <p class="section-desc">
-          Select either venue below to preview it on the interactive map or open turn-by-turn directions in Google Maps.
+          Open either venue directly in Google Maps, copy its Plus Code, or launch turn-by-turn route directions between both locations.
         </p>
       </div>
 
-      <div class="location-grid">
-        <div class="venue-panel reveal">
-          <div class="venue-switcher">
-            <!-- Venue 1: Church Mass -->
-            <div class="venue-card active" data-venue="church" role="button" tabindex="0" aria-pressed="true">
+      <div class="venue-panel reveal">
+        <div class="venue-switcher">
+          <!-- Venue 1: Church Mass -->
+          <div class="venue-card">
+            <div>
               <div class="venue-card-head">
                 <span class="venue-badge">01 &middot; 10:30 AM Church Mass</span>
                 <span class="venue-code">77M5+R4</span>
@@ -1304,18 +1262,20 @@
                 <strong>First Holy Communion of K. Luhith</strong><br />
                 77M5+R4 Thangachimadam, Tamil Nadu, India
               </p>
-              <div class="venue-card-actions">
-                <a class="btn btn-primary btn-sm"
-                  href="https://www.google.com/maps/search/?api=1&query=77M5%2BR4+Thangachimadam,+Tamil+Nadu,+India"
-                  target="_blank" rel="noopener noreferrer">
-                  Google Maps
-                </a>
-                <button type="button" class="btn btn-outline btn-sm" id="copy-church-btn">Copy Code</button>
-              </div>
             </div>
+            <div class="venue-card-actions">
+              <a class="btn btn-primary btn-sm"
+                href="https://www.google.com/maps/search/?api=1&query=77M5%2BR4+Thangachimadam,+Tamil+Nadu,+India"
+                target="_blank" rel="noopener noreferrer">
+                Google Maps
+              </a>
+              <button type="button" class="btn btn-outline btn-sm" id="copy-church-btn">Copy Code</button>
+            </div>
+          </div>
 
-            <!-- Venue 2: Home Ear Piercing -->
-            <div class="venue-card" data-venue="home" role="button" tabindex="0" aria-pressed="false">
+          <!-- Venue 2: Home Ear Piercing -->
+          <div class="venue-card">
+            <div>
               <div class="venue-card-head">
                 <span class="venue-badge">02 &middot; After Mass (Home)</span>
                 <span class="venue-code">77PP+Q88</span>
@@ -1325,40 +1285,24 @@
                 <strong>Celebration for K. Luhith &amp; K. Beryl at Our Home</strong><br />
                 77PP+Q88 Pamban, Tamil Nadu, India
               </p>
-              <div class="venue-card-actions">
-                <a class="btn btn-primary btn-sm"
-                  href="https://www.google.com/maps/search/?api=1&query=77PP%2BQ88+Pamban,+Tamil+Nadu,+India"
-                  target="_blank" rel="noopener noreferrer">
-                  Google Maps
-                </a>
-                <button type="button" class="btn btn-outline btn-sm" id="copy-home-btn">Copy Code</button>
-              </div>
             </div>
-          </div>
-
-          <div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px;">
-            <a class="btn btn-outline btn-sm" style="width: 100%;"
-              href="https://www.google.com/maps/dir/?api=1&origin=77M5%2BR4+Thangachimadam,+Tamil+Nadu,+India&destination=77PP%2BQ88+Pamban,+Tamil+Nadu,+India"
-              target="_blank" rel="noopener noreferrer">
-              Get Route: Thangachimadam Church &rarr; Pamban Home
-            </a>
+            <div class="venue-card-actions">
+              <a class="btn btn-primary btn-sm"
+                href="https://www.google.com/maps/search/?api=1&query=77PP%2BQ88+Pamban,+Tamil+Nadu,+India"
+                target="_blank" rel="noopener noreferrer">
+                Google Maps
+              </a>
+              <button type="button" class="btn btn-outline btn-sm" id="copy-home-btn">Copy Code</button>
+            </div>
           </div>
         </div>
 
-        <div class="map-frame-box reveal">
-          <iframe id="venue-map-iframe" title="Interactive map of venue location" loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=79.2480%2C9.2770%2C79.2680%2C9.2920&amp;layer=mapnik&amp;marker=9.284563%2C79.257812"></iframe>
-          <div class="map-caption">
-            <span id="map-caption-text">Church Mass &middot; 77M5+R4 Thangachimadam (9.2846&deg; N, 79.2578&deg;
-              E)</span>
-            <a id="map-expand-link"
-              href="https://www.openstreetmap.org/?mlat=9.284563&amp;mlon=79.257812#map=16/9.284563/79.257812"
-              target="_blank" rel="noopener noreferrer"
-              style="color: var(--gold-dark); font-weight: 600; text-decoration: none;">
-              Expand Map &rarr;
-            </a>
-          </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px;">
+          <a class="btn btn-outline btn-sm" style="width: 100%;"
+            href="https://www.google.com/maps/dir/?api=1&origin=77M5%2BR4+Thangachimadam,+Tamil+Nadu,+India&destination=77PP%2BQ88+Pamban,+Tamil+Nadu,+India"
+            target="_blank" rel="noopener noreferrer">
+            Get Route: Thangachimadam Church &rarr; Pamban Home
+          </a>
         </div>
       </div>
     </div>
@@ -1511,59 +1455,12 @@
         copyInvite(fullShareText, "Event & venue details copied!");
       });
 
-      document.getElementById("copy-church-btn").addEventListener("click", (e) => {
-        e.stopPropagation();
+      document.getElementById("copy-church-btn").addEventListener("click", () => {
         copyInvite("77M5+R4 Thangachimadam, Tamil Nadu, India", "Church Plus Code copied!");
       });
 
-      document.getElementById("copy-home-btn").addEventListener("click", (e) => {
-        e.stopPropagation();
+      document.getElementById("copy-home-btn").addEventListener("click", () => {
         copyInvite("77PP+Q88 Pamban, Tamil Nadu, India", "Home Plus Code copied!");
-      });
-
-      // Interactive Venue Map Switcher
-      const VENUES = {
-        church: {
-          embed: "https://www.openstreetmap.org/export/embed.html?bbox=79.2480%2C9.2770%2C79.2680%2C9.2920&layer=mapnik&marker=9.284563%2C79.257812",
-          expand: "https://www.openstreetmap.org/?mlat=9.284563&mlon=79.257812#map=16/9.284563/79.257812",
-          caption: "Church Mass · 77M5+R4 Thangachimadam (9.2846° N, 79.2578° E)"
-        },
-        home: {
-          embed: "https://www.openstreetmap.org/export/embed.html?bbox=79.2760%2C9.2790%2C79.2960%2C9.2945&layer=mapnik&marker=9.286913%2C79.285828",
-          expand: "https://www.openstreetmap.org/?mlat=9.286913&mlon=79.285828#map=16/9.286913/79.285828",
-          caption: "Home Celebration · 77PP+Q88 Pamban (9.2869° N, 79.2858° E)"
-        }
-      };
-
-      const venueCards = document.querySelectorAll(".venue-card[data-venue]");
-      const mapIframe = document.getElementById("venue-map-iframe");
-      const mapCaptionText = document.getElementById("map-caption-text");
-      const mapExpandLink = document.getElementById("map-expand-link");
-
-      function selectVenue(key) {
-        const v = VENUES[key];
-        if (!v) return;
-        venueCards.forEach((card) => {
-          const active = card.getAttribute("data-venue") === key;
-          card.classList.toggle("active", active);
-          card.setAttribute("aria-pressed", String(active));
-        });
-        mapIframe.src = v.embed;
-        mapCaptionText.textContent = v.caption;
-        mapExpandLink.href = v.expand;
-      }
-
-      venueCards.forEach((card) => {
-        card.addEventListener("click", (e) => {
-          if (e.target.closest("a, button")) return;
-          selectVenue(card.getAttribute("data-venue"));
-        });
-        card.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            selectVenue(card.getAttribute("data-venue"));
-          }
-        });
       });
 
       // Scroll reveal
