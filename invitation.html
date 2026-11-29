@@ -181,17 +181,6 @@
       transform: translateY(-2px);
     }
 
-    .btn-ghost-light {
-      background: rgba(255, 253, 248, 0.08);
-      color: var(--gold-light);
-      border-color: rgba(228, 201, 136, 0.35);
-    }
-
-    .btn-ghost-light:hover {
-      background: rgba(228, 201, 136, 0.16);
-      transform: translateY(-2px);
-    }
-
     /* ==================== FULL-WIDTH HERO SECTION ==================== */
     .hero {
       position: relative;
@@ -852,30 +841,7 @@
       color: rgba(255, 253, 248, 0.56);
     }
 
-    /* ==================== TOAST & REVEAL ==================== */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--espresso);
-      color: var(--surface);
-      border: 1px solid var(--gold);
-      padding: 11px 22px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 200;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
+    /* ==================== REVEAL ==================== */
     .reveal {
       opacity: 0;
       transform: translateY(18px);
@@ -1057,10 +1023,6 @@
         <h2 class="section-title">Counting Down to 27 December 2026</h2>
         <p class="section-desc" id="countdown-subtitle">Church Mass begins at 10:30 AM IST in Thangachimadam, followed
           by the home celebration.</p>
-        <div style="margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap;">
-          <button type="button" class="btn btn-primary btn-sm" id="add-calendar-btn">Download Calendar (.ics)</button>
-          <button type="button" class="btn btn-ghost-light btn-sm" id="copy-details-btn">Copy Event Details</button>
-        </div>
       </div>
 
       <div class="timer-row">
@@ -1243,10 +1205,7 @@
       <div class="section-header reveal">
         <p class="kicker">Venues &amp; Directions</p>
         <h2 class="section-title">Two Venues, One Blessed Day</h2>
-        <p class="section-desc">
-          Open either venue directly in Google Maps, copy its Plus Code, or launch turn-by-turn route directions between
-          both locations.
-        </p>
+
       </div>
 
       <div class="venue-panel reveal">
@@ -1256,7 +1215,6 @@
             <div>
               <div class="venue-card-head">
                 <span class="venue-badge">01 &middot; 10:30 AM Church Mass</span>
-                <span class="venue-code">77M5+R4</span>
               </div>
               <h3>Church Mass &mdash; Thangachimadam</h3>
               <p>
@@ -1270,7 +1228,6 @@
                 target="_blank" rel="noopener noreferrer">
                 Google Maps
               </a>
-              <button type="button" class="btn btn-outline btn-sm" id="copy-church-btn">Copy Code</button>
             </div>
           </div>
 
@@ -1279,7 +1236,7 @@
             <div>
               <div class="venue-card-head">
                 <span class="venue-badge">02 &middot; After Mass (Home)</span>
-                <span class="venue-code">77PP+Q88</span>
+
               </div>
               <h3>Ear Piercing Function</h3>
               <p>
@@ -1293,7 +1250,6 @@
                 target="_blank" rel="noopener noreferrer">
                 Google Maps
               </a>
-              <button type="button" class="btn btn-outline btn-sm" id="copy-home-btn">Copy Code</button>
             </div>
           </div>
         </div>
@@ -1336,29 +1292,9 @@
     </div>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <script>
     (function () {
-      const EVENT_DETAILS = {
-        title: "First Holy Communion (K. Luhith) & Ear Piercing Function (K. Luhith & K. Beryl)",
-        location: "Church Mass: 77M5+R4 Thangachimadam, TN | Home: 77PP+Q88 Pamban, TN",
-        startIso: "2026-12-27T10:30:00+05:30",
-        icsStartUtc: "20261227T050000Z",
-        icsEndUtc: "20261227T093000Z",
-        description:
-          "First Holy Communion Mass of K. Luhith at 10:30 AM, followed by the Ear Piercing Function for both K. Luhith and K. Beryl at our home."
-      };
-
-      const toastEl = document.getElementById("toast");
-      let toastTimer = null;
-
-      function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2800);
-      }
+      const EVENT_START_ISO = "2026-12-27T10:30:00+05:30";
 
       // Navbar scroll state
       const navbar = document.getElementById("navbar");
@@ -1368,7 +1304,7 @@
       });
 
       // Countdown timer
-      const targetMs = new Date(EVENT_DETAILS.startIso).getTime();
+      const targetMs = new Date(EVENT_START_ISO).getTime();
       const cdDays = document.getElementById("cd-days");
       const cdHours = document.getElementById("cd-hours");
       const cdMinutes = document.getElementById("cd-minutes");
@@ -1398,69 +1334,6 @@
 
       tick();
       setInterval(tick, 1000);
-
-      // Calendar (.ics) download
-      function downloadCalendarInvite() {
-        const ics = [
-          "BEGIN:VCALENDAR",
-          "VERSION:2.0",
-          "PRODID:-//K. Luhith & K. Beryl Celebration//Website//EN",
-          "BEGIN:VEVENT",
-          "UID:luhith-beryl-20261227@rameswaram",
-          "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z",
-          "DTSTART:" + EVENT_DETAILS.icsStartUtc,
-          "DTEND:" + EVENT_DETAILS.icsEndUtc,
-          "SUMMARY:" + EVENT_DETAILS.title,
-          "DESCRIPTION:" + EVENT_DETAILS.description,
-          "LOCATION:" + EVENT_DETAILS.location,
-          "END:VEVENT",
-          "END:VCALENDAR"
-        ].join("\r\n");
-
-        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "Luhith-Beryl-Celebration-27Dec2026.ics";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast("Calendar event downloaded!");
-      }
-
-      document.getElementById("add-calendar-btn").addEventListener("click", downloadCalendarInvite);
-
-      // Copy Event Details / Location
-      async function copyInvite(text, successMsg) {
-        try {
-          await navigator.clipboard.writeText(text);
-          showToast(successMsg);
-        } catch (err) {
-          showToast("27 Dec 2026 · 10:30 AM · Rameswaram");
-        }
-      }
-
-      const fullShareText =
-        "You're invited!\n" +
-        "First Holy Communion of K. Luhith & Ear Piercing Function for K. Luhith & K. Beryl\n" +
-        "Date: Sunday, 27 December 2026 at 10:30 AM\n" +
-        "1) Church Mass (First Holy Communion - K. Luhith): 77M5+R4 Thangachimadam, Tamil Nadu\n" +
-        "   Map: https://www.google.com/maps/search/?api=1&query=77M5%2BR4+Thangachimadam,+Tamil+Nadu,+India\n" +
-        "2) Ear Piercing Function (At Home - K. Luhith & K. Beryl): 77PP+Q88 Pamban, Tamil Nadu\n" +
-        "   Map: https://www.google.com/maps/search/?api=1&query=77PP%2BQ88+Pamban,+Tamil+Nadu,+India";
-
-      document.getElementById("copy-details-btn").addEventListener("click", () => {
-        copyInvite(fullShareText, "Event & venue details copied!");
-      });
-
-      document.getElementById("copy-church-btn").addEventListener("click", () => {
-        copyInvite("77M5+R4 Thangachimadam, Tamil Nadu, India", "Church Plus Code copied!");
-      });
-
-      document.getElementById("copy-home-btn").addEventListener("click", () => {
-        copyInvite("77PP+Q88 Pamban, Tamil Nadu, India", "Home Plus Code copied!");
-      });
 
       // Scroll reveal
       const reveals = document.querySelectorAll(".reveal");
